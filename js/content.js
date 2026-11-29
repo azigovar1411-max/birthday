@@ -87,7 +87,7 @@ window.CONTENT = {
   },
 
   /* ---------- Финал ---------- */
-  finalText: "[ Финальная надпись ]",
+  finalText: "Исполнено, любимость моя",
 
   /* ---------- Музыка ---------- */
   music: { src: "assets/audio/music.mp3", volume: 0.5 }
