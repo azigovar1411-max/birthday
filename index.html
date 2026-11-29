@@ -64,14 +64,8 @@
     <p class="tap-hint reveal"><span id="bqCount">0</span> / 5</p>
   </section>
 
-  <section id="gallery" class="scene" data-title="Воспоминания" aria-labelledby="h-gallery">
-    <header class="sec-head reveal"><span class="num">III</span><h2 id="h-gallery" data-t="sections.gallery.title"></h2><p class="lead" data-t="sections.gallery.lead"></p></header>
-    <div class="gallery-grid" id="galleryGrid"></div>
-    <label class="add-photo reveal"><input id="addPhoto" type="file" accept="image/*" multiple hidden><span data-t="sections.gallery.add"></span></label>
-  </section>
-
   <section id="stars" class="scene" data-title="Созвездие" aria-labelledby="h-stars">
-    <header class="sec-head reveal"><span class="num">IV</span><h2 id="h-stars" data-t="sections.stars.title"></h2><p class="lead" data-t="sections.stars.lead"></p></header>
+    <header class="sec-head reveal"><span class="num">III</span><h2 id="h-stars" data-t="sections.stars.title"></h2><p class="lead" data-t="sections.stars.lead"></p></header>
     <div class="sky-map reveal" id="skyMap">
       <svg class="lines" id="starLines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
     </div>
@@ -80,7 +74,7 @@
 
   <section id="wish" class="scene scene-final" data-title="Желание" aria-labelledby="h-wish">
     <div class="wish-inner">
-      <span class="num reveal">V</span>
+      <span class="num reveal">IV</span>
       <h2 id="h-wish" class="reveal" data-t="sections.wish.title"></h2>
       <p class="lead reveal" data-t="sections.wish.lead"></p>
       <button id="wishBtn" class="btn-main btn-big reveal" type="button"><span data-t="sections.wish.button"></span></button>
@@ -97,14 +91,6 @@
 <div class="modal" id="flowerModal" hidden role="dialog" aria-modal="true" aria-label="Причина">
   <div class="modal-back" data-close></div>
   <article class="fcard glass"><button class="x" data-close aria-label="Закрыть">×</button><div class="fphoto" id="fPhoto"></div><p class="fkicker" data-t="sections.bouquet.kicker"></p><p class="freason" id="fReason"></p></article>
-</div>
-
-<div class="modal lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр">
-  <div class="modal-back" data-close></div>
-  <button class="x" data-close aria-label="Закрыть">×</button>
-  <button class="lb-nav prev" id="lbPrev" aria-label="Назад">‹</button>
-  <figure class="lb-fig"><div id="lbStage"></div><figcaption id="lbCap"></figcaption></figure>
-  <button class="lb-nav next" id="lbNext" aria-label="Вперёд">›</button>
 </div>
 
 <div class="leaves" id="leaves" aria-hidden="true"></div>
