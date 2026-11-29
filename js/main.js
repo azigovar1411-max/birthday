@@ -180,15 +180,13 @@ let openModal = null, lastFocus = null;
 function showModal(m) { lastFocus = document.activeElement; m.hidden = false; requestAnimationFrame(() => m.classList.add('show')); openModal = m; const x = $('.x', m); x && x.focus({ preventScroll: true }); }
 function hideModal(m) {
   if (!m) return; m.classList.remove('show'); openModal = null;
-  const v = $('video', m); if (v) v.pause();
-  setTimeout(() => { if (!m.classList.contains('show')) { m.hidden = true; if (m.id === 'lightbox') $('#lbStage').textContent = ''; } }, 650);
+  setTimeout(() => { if (!m.classList.contains('show')) { m.hidden = true; } }, 650);
   lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
 }
 $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target.closest('[data-close]')) hideModal(m); }));
 document.addEventListener('keydown', e => {
   if (!openModal) return;
   if (e.key === 'Escape') { hideModal(openModal); return; }
-  if (openModal.id === 'lightbox') { if (e.key === 'ArrowRight') lbStep(1); if (e.key === 'ArrowLeft') lbStep(-1); }
 });
 
 /* ---------- Письмо ---------- */
@@ -268,39 +266,6 @@ flowers.forEach((fl, i) => {
   fl.addEventListener('click', open);
   fl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 });
-
-/* ---------- Галерея ---------- */
-const media = C.gallery.map(g => Object.assign({}, g));
-let lbIndex = 0;
-function buildGallery() {
-  const grid = $('#galleryGrid'); grid.textContent = '';
-  media.forEach((m, i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'g-item reveal s-' + (m.size || 'sq'); b.style.transitionDelay = (i % 4) * 90 + 'ms';
-    b.setAttribute('aria-label', (m.type === 'video' ? 'Видео: ' : 'Фото: ') + (m.caption || i + 1));
-    b.appendChild(makeImg(m.type === 'video' ? m.poster : m.src, m.type === 'video' ? 'Видео ' + (i + 1) : 'Фото ' + (i + 1), i, m.caption));
-    if (m.type === 'video') { const p = document.createElement('span'); p.className = 'g-play'; b.appendChild(p); }
-    const c = document.createElement('span'); c.className = 'g-cap'; c.textContent = m.caption || ''; b.appendChild(c);
-    b.addEventListener('click', () => lbOpen(i)); grid.appendChild(b);
-  });
-  observeReveal(grid);
-}
-function lbRender() {
-  const m = media[lbIndex], st = $('#lbStage'); st.textContent = '';
-  if (m.type === 'video') {
-    const v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.poster = m.poster || ''; v.src = m.src;
-    v.addEventListener('error', () => { st.textContent = ''; const d = document.createElement('div'); d.className = 'lb-msg'; d.textContent = 'Видео пока не добавлено: ' + m.src; st.appendChild(d); }, { once: true });
-    st.appendChild(v);
-  } else st.appendChild(makeImg(m.src, 'Фото ' + (lbIndex + 1), lbIndex, m.caption));
-  $('#lbCap').textContent = m.caption || '';
-}
-function lbOpen(i) { lbIndex = i; lbRender(); showModal($('#lightbox')); }
-function lbStep(d) { lbIndex = (lbIndex + d + media.length) % media.length; lbRender(); }
-$('#lbPrev').addEventListener('click', () => lbStep(-1)); $('#lbNext').addEventListener('click', () => lbStep(1));
-$('#addPhoto').addEventListener('change', e => {
-  Array.from(e.target.files).forEach(f => { if (f.type.startsWith('image/')) media.push({ type: 'photo', src: URL.createObjectURL(f), caption: f.name.replace(/\.[^.]+$/, ''), size: 'sq' }); });
-  e.target.value = ''; buildGallery();
-});
-buildGallery();
 
 /* ---------- Звёзды ---------- */
 const map = $('#skyMap'), lines = $('#starLines'), S = C.stars;
